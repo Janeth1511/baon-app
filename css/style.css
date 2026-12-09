@@ -241,6 +241,10 @@ input:focus, select:focus {
 
 @media (min-width: 900px) {
 
+<<<<<<< HEAD
+=======
+ .tabbar {
+>>>>>>> 906e08277000a1e46c33cd1d8ace4c40b35de6a8
 .tabbar {
  inset: auto 50% 1rem auto; transform: translateX(50%);
  width: 480px; border-radius: 99px;
