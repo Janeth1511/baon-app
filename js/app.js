@@ -1,22 +1,8 @@
 /** app.js — BAON single-page app: routing, views, events. MIT */
-import * as calc from './budget.js';
-import * as db from './db.js';
 
 const view = document.getElementById('view');
 
 const toastEl = document.getElementById('toast');
-
-/* ---------- state: the data the screens show ---------- */
-
-const DEFAULT_BUDGET = {
- amount: 1000, period: 'weekly', startDate: calc.toISODate(new Date()),
-};
-
-const state = { budget: DEFAULT_BUDGET, expenses: [] };
-
-async function loadstate() {
-    state.budget = await db.getsetting('budget', DEFAULT_BUDGET);
-};
 
 /* ---------- helpers ---------- */
 
@@ -24,61 +10,62 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ESC[ch]);
 
-function toast(msg, action) { 
- toastEl.innerHTML = `<span>${esc(msg)}</span>`;
+function toast(msg, action) {
 
-    if (action) {
-     const b = document.createElement('button');
-     b.textContent = action.label;
-     b.onclick = action.run;
-     toastEl.append(b);
-    }
+toastEl.innerHTML = `<span>${esc(msg)}</span>`;
 
- toastEl.hidden = false;
- clearTimeout(toast.timer);
- const hide = () => { toastEl.hidden = true; };
+if (action) {
 
- if (!action) toast.timer = setTimeout(hide, 2500);
+const b = document.createElement('button');
+
+b.textContent = action.label;
+
+b.onclick = action.run;
+
+toastEl.append(b);
+
 }
+
+toastEl.hidden = false;
+
+clearTimeout(toast.timer);
+
+const hide = () => { toastEl.hidden = true; };
+
+if (!action) toast.timer = setTimeout(hide, 2500);}
 
 /* ---------- views (placeholders for now) ---------- */
 
 function renderHome() {
- view.innerHTML = `<section class="card"><h2>Home</h2>
- <p class="muted">Your remaining baon will show here.</p></section>`;
+
+view.innerHTML = `<section class="card"><h2>Home</h2>
+
+<p class="muted">Your remaining baon will show here.</p></section>`;
+
 }
 
 function renderAdd() {
- view.innerHTML = `<section class="card"><h2>Add expense</h2>
- <p class="muted">The expense form will go here.</p></section>`;
+
+view.innerHTML = `<section class="card"><h2>Add expense</h2>
+
+<p class="muted">The expense form will go here.</p></section>`;
+
 }
 
 function renderHistory() {
- view.innerHTML = `<section class="card"><h2>History</h2>
- <p class="muted">Your expenses will be listed here.</p></section>`;
+
+view.innerHTML = `<section class="card"><h2>History</h2>
+
+<p class="muted">Your expenses will be listed here.</p></section>`;
+
 }
 
 function renderSettings() {
- const b = state.budget;
- const opt = (p) =>
-    `<option value="${p}"${b.period === p ? ' selected' : ''}>${p}</option>`;
- view.innerHTML = `
-    <section class="card">
-     <h2>My Baon</h2>
-        <form id="budget-form">
-            <label>Allowance amount (₱)
-            <input name="amount" type="number" min="1" step="0.01"
-                 value="${b.amount}" required></label>
-           <label>Every
-                <select name="period">
-                 ${['daily', 'weekly', 'monthly'].map(opt).join('')}
-                </select>
-             <label>Starting
-               <input name="startDate" type="date"
-               value="${b.startDate}" required></label>
 
-             <button class="btn lime">Save budget</button>
+view.innerHTML = `<section class="card"><h2>My baon</h2>
 
+<<<<<<< HEAD
+=======
         </form>
 
     </section>`;
@@ -158,17 +145,23 @@ function renderSettings() {
 
 view.innerHTML = `<section class="card"><h2>My baon</h2>
 
+>>>>>>> 906e08277000a1e46c33cd1d8ace4c40b35de6a8
 <p class="muted">The budget form will go here.</p></section>`;
 }
 
 /* ---------- router ---------- */
 
 const routes = {
- home: renderHome, add: renderAdd,
- history: renderHistory, settings: renderSettings,
+
+home: renderHome, add: renderAdd,
+
+history: renderHistory, settings: renderSettings,
+
 };
 
 async function router() {
+<<<<<<< HEAD
+=======
  const name = location.hash.replace('#/', '') || 'home';
  const render = routes[name] ?? renderHome;
  document.querySelectorAll('.tabbar a').forEach((a) =>
@@ -184,6 +177,7 @@ history: renderHistory, settings: renderSettings,
 };
 
 async function router() {
+>>>>>>> 906e08277000a1e46c33cd1d8ace4c40b35de6a8
 
 const name = location.hash.replace('#/', '') || 'home';
 
@@ -205,9 +199,11 @@ view.focus({ preventScroll: true });
 
 window.addEventListener('hashchange', router);
 
-window.addEventListener('hashchange', router);
 
+<<<<<<< HEAD
+=======
 await loadState();
 
 router();
 
+>>>>>>> 906e08277000a1e46c33cd1d8ace4c40b35de6a8
